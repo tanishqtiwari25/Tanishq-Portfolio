@@ -2,6 +2,7 @@
 import Script from 'next/script';
 import {useEffect,useRef,useState} from 'react';
 import {usePathname} from 'next/navigation';
+import {projectFromHost} from '@/lib/demos.mjs';
 import {cleanPageUrl,trackEvent} from '@/lib/analytics.mjs';
 const liveProjects={'montra.realtanishqtiwari.in':'wealth-pilot','trulygrow.realtanishqtiwari.in':'truly-grow','orbit.realtanishqtiwari.in':'orbit-crm','diamond.realtanishqtiwari.in':'data-scraper-system','pickk.realtanishqtiwari.in':'ecommerce-platform','bird.realtanishqtiwari.in':'2d-browser-game'};
 export default function GoogleAnalytics({measurementId}){
@@ -19,6 +20,8 @@ export default function GoogleAnalytics({measurementId}){
    const href=link.getAttribute('href');if(href.startsWith('mailto:'))return trackEvent('contact_click',{method:'email'});if(href.startsWith('tel:'))return trackEvent('contact_click',{method:'phone'});
    let url;try{url=new URL(href,window.location.href);}catch{return;}
    const project=url.origin===window.location.origin&&url.pathname.match(/^\/work\/([a-z0-9-]+)\/?$/);if(project)return trackEvent('project_open',{project_id:project[1]});
+   const demo=url.origin===window.location.origin&&url.pathname.match(/^\/demo\/([a-z0-9-]+)\/?$/);
+   const demoId=demo?.[1]||projectFromHost(url.hostname);if(demoId)return trackEvent('live_demo_click',{project_id:demoId});
    if(liveProjects[url.hostname])return trackEvent('live_demo_click',{project_id:liveProjects[url.hostname]});
    if(url.pathname.toLowerCase().endsWith('.pdf')&&url.pathname.toLowerCase().includes('resume'))return trackEvent('resume_download');
    if(url.hostname==='github.com')trackEvent('contact_click',{method:'github'});if(url.hostname==='www.linkedin.com'||url.hostname==='linkedin.com')trackEvent('contact_click',{method:'linkedin'});

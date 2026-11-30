@@ -73,13 +73,13 @@ export default function ProjectCard({ project, index, onOpenModal }) {
                 <Github size={18} />
               </a>
             )}
-            {project.liveUrl && (
+            {project.demoUrl && (
               <a
-                href={project.liveUrl}
+                href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Live site ↗
+                Explore demo ↗
               </a>
             )}
           </div>

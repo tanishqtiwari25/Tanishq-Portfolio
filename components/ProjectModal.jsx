@@ -205,14 +205,14 @@ export default function ProjectModal({ project, onClose }) {
                 <Github className="w-4 h-4" /> View Repository
               </a>
             )}
-            {project.liveUrl && (
+            {project.demoUrl && (
               <a
-                href={project.liveUrl}
+                href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2 rounded-lg bg-accentPrimary text-background text-xs font-semibold hover:bg-accentSecondary flex items-center gap-1.5"
               >
-                <ExternalLink className="w-4 h-4" /> Live Demo
+                <ExternalLink className="w-4 h-4" /> Explore Demo
               </a>
             )}
           </div>

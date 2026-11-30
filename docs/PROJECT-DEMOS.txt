@@ -1,0 +1,38 @@
+PROJECT DEMO DELIVERY
+
+Eight standalone, interactive sample-data recreations live under /demo/<project-id>.
+They reproduce selected portfolio-described workflows, not the complete original applications.
+All data lives in client component memory. Reset or reload restores the seed state.
+No authentication, production data, scraper, payment gateway, AI provider, email or WhatsApp API is called.
+Existing production URLs are retained as project metadata but portfolio CTA links now use demoUrl.
+
+Built workflows:
+- Diamond: sample city/category search, filters, shortlist, one-credit-per-new-listing ledger, CSV export.
+- WealthPilot: transaction journal, expense/income entry, balance updates, shared priority goal allocations, savings pockets, hidden amounts.
+- SoleTrack: variant inventory, receiving stock, multi-line billing, atomic stock checks, invoices, unsent WhatsApp message preview.
+- Orbit CRM: role perspectives, sample pipeline stage updates, assignments/deadlines/completion, animated team workspace. Not attendance monitoring or secure role enforcement.
+- Pickk: searchable/filterable/sortable collection, cart quantities/removal, delivery estimate, simulated checkout and orders.
+- Truly Grow: service exploration, scope/price estimator, session-only enquiry brief. Illustrative prices, no commercial proposal or email.
+- InStock: fictional companies, prepared evidence and research lenses, watchlist. No live quotes, LLM execution, model training or buy/sell advice.
+- Skybound: playable canvas bird game, delta-time motion, gate collision, score, pause/restart and keyboard/touch controls. Standalone recreation.
+
+SUBDOMAIN ACTIVATION (hosting and DNS access still required)
+The same Next.js deployment can serve all eight demos. Middleware maps the host root to its demo:
+demo-diamond.realtanishqtiwari.in -> /demo/data-scraper-system
+demo-wealthpilot.realtanishqtiwari.in -> /demo/wealth-pilot
+demo-trulygrow.realtanishqtiwari.in -> /demo/truly-grow
+demo-pickk.realtanishqtiwari.in -> /demo/ecommerce-platform
+demo-bird.realtanishqtiwari.in -> /demo/2d-browser-game
+demo-soletrack.realtanishqtiwari.in -> /demo/sole-track
+demo-orbit.realtanishqtiwari.in -> /demo/orbit-crm
+demo-instock.realtanishqtiwari.in -> /demo/instock
+
+1. Add all eight as custom domains on the existing Next.js hosting service.
+2. Add the exact DNS records specified by that host. No provider/target is assumed here.
+3. Wait for each host to verify domain ownership and issue HTTPS certificates.
+4. Verify each HTTPS root serves the correct sample sandbox and Reset works.
+5. Set NEXT_PUBLIC_DEMO_SUBDOMAINS=true in hosting build environment and redeploy.
+Until that activation portfolio links use working /demo/<project-id> paths, never unprovisioned subdomains.
+Demo routes are noindex; known demo hosts reject /api and /work requests. Host routing is not a replacement for production account security.
+
+Production hosting, DNS, HTTPS, incoming Analytics events and original-app parity are NOT established by local tests/build.

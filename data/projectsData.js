@@ -1,3 +1,4 @@
+import {demoHref} from '../lib/demos.mjs';
 import { caseStudies } from './caseStudies.js';
 const originalProjects = [
   {
@@ -81,8 +82,8 @@ const additions = [
 ];
 export const projectsData = [...pinkProjects,...additions].map(project=>{
  const study=caseStudies[project.id];
- if(!study)return project;
- return {...project,title:study.title,subtitle:study.category,category:study.category,
+ if(!study)return {...project,demoUrl:demoHref(project.id)};
+ return {...project,demoUrl:demoHref(project.id),title:study.title,subtitle:study.category,category:study.category,
   shortDescription:study.description,technologies:study.stack,keyFeatures:study.features,
   myRole:study.role,liveUrl:study.liveUrl||project.liveUrl,sections:study.sections,
   problem:undefined,solution:undefined,challenges:undefined,whatILearned:undefined,
