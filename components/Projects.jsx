@@ -1,6 +1,7 @@
 "use client";
 
 import {trackEvent} from "@/lib/analytics.mjs";
+import Link from "next/link";
 import { useState } from "react";
 import { projectsData } from "@/data/projectsData";
 import ProjectCard from "./ProjectCard";
@@ -29,6 +30,7 @@ export default function Projects() {
         </div>
 
         {/* Projects Grid */}
+        <p className="project-demo-collection-note">Every project has its own interactive sample workspace. <Link href="/demo">Explore all 8 demos ↗</Link></p>
         <div className="project-list">
           {projectsData.map((project, index) => (
             <ProjectCard

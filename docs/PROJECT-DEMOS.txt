@@ -36,3 +36,18 @@ Until that activation portfolio links use working /demo/<project-id> paths, neve
 Demo routes are noindex; known demo hosts reject /api and /work requests. Host routing is not a replacement for production account security.
 
 Production hosting, DNS, HTTPS, incoming Analytics events and original-app parity are NOT established by local tests/build.
+
+REFERENCE-ALIGNED WALKTHROUGH UPDATE
+The Services navigation at https://www.futropic.com/services links WealthPilot, Bizmelo and Zecoly. Their product pages publish independent demo hosts with no-signup, fictional/sample-data entry. The Bizmelo and Zecoly pages describe role perspectives and guided tours; WealthPilot explicitly excludes bank connections and real payments.
+Current reference product pages were retrieved as public HTML. Fresh browser click-through and visual comparison were not possible because browser control returned a Windows access error.
+
+Every portfolio demo now has:
+- A project-specific fictional workspace, role persona descriptions and a preview of its prepared starting scenario.
+- Ready sample leads, invoices/purchases, basket/orders, enquiry brief and research/watchlist where relevant, rather than empty first-run sections.
+- A tour that navigates the actual available sections. Each role gets only steps matching its available tabs.
+- Sidebar and guide perspective switching, a restartable tour and a full sample-state reset.
+- Shareable allowlisted as/view query parameters; browser Back/Forward restores the displayed perspective and section. No form data is added to the URL.
+- A dedicated Try this product demo section on its case-study page; multi-role projects can launch directly in a perspective.
+
+The side-by-side entry previews are illustrative read-only summaries of prepared sample records, not screenshots of the original apps.
+The role views remain client-side demo perspectives, not secure access control. Subdomain activation remains off until the owner connects hosting/DNS/HTTPS later.
