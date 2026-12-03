@@ -76,6 +76,7 @@ const pinkProjects = [
 ];
 
 const additions = [
+ {id:'school-ledger',title:'School Ledger',visual:'school',category:'Education / Fee management',technologies:[],keyFeatures:[],githubUrl:'',liveUrl:''},
  {id:'sole-track',title:'SoleTrack',visual:'sole',category:'Inventory PWA',technologies:[],keyFeatures:[],githubUrl:'',liveUrl:''},
  {id:'orbit-crm',title:'Orbit CRM',visual:'orbit',category:'CRM / Team workspace',technologies:[],keyFeatures:[],githubUrl:'',liveUrl:'https://orbit.realtanishqtiwari.in'},
  {id:'instock',title:'InStock',visual:'instock',category:'Investment research assistant',shortDescription:'An LLM-based assistant connecting market information, news and company reports for stock research.',technologies:['LLM'],keyFeatures:['Market, news and company-report research','LLM-based investment analysis'],githubUrl:'',liveUrl:''}

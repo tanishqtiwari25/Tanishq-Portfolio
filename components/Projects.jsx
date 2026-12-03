@@ -30,7 +30,7 @@ export default function Projects() {
         </div>
 
         {/* Projects Grid */}
-        <p className="project-demo-collection-note">Every project has its own interactive sample workspace. <Link href="/demo">Explore all 8 demos ↗</Link></p>
+        <p className="project-demo-collection-note">Read each project’s case study or explore the available interactive sample workspaces. <Link href="/demo">Explore all 8 demos ↗</Link></p>
         <div className="project-list">
           {projectsData.map((project, index) => (
             <ProjectCard

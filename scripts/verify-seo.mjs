@@ -24,4 +24,4 @@ for(const project of projectsData){
 }
 assert.equal(serializeSchema({text:'</script>'}).includes('<'),false);
 assert.ok(fs.statSync('public/images/social/portfolio.png').size>0);
-console.log(`SEO verification passed: 8 crawlable projects, unique titles, self canonicals, social metadata, server-rendered JSON-LD and heading structure.`);
+console.log(`SEO verification passed: ${projectsData.length} crawlable projects, unique titles, self canonicals, social metadata, server-rendered JSON-LD and heading structure.`);

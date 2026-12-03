@@ -51,3 +51,5 @@ Every portfolio demo now has:
 
 The side-by-side entry previews are illustrative read-only summaries of prepared sample records, not screenshots of the original apps.
 The role views remain client-side demo perspectives, not secure access control. Subdomain activation remains off until the owner connects hosting/DNS/HTTPS later.
+
+School Ledger was added as a ninth portfolio project and full case study. No demo or live URL was supplied for it. Its card does not advertise an unavailable demo; the eight existing demos remain unchanged.

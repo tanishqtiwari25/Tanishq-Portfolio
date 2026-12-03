@@ -63,5 +63,176 @@ export const caseStudies = {
    {title:'Security and validation',paragraphs:['Employee assignment is controlled through owner/admin access. Workspace isolation and server-side validation prevent access to employees or tasks from other workspaces. Creating an owner-managed employee seat does not automatically create a login account or credentials.','The assignment feature was validated with 95 integration checks and 20 focused unit tests, covering permissions, workspace isolation, assignment, deadlines, completion and reassignment. Production builds and live deployment health checks also passed.'],note:'These are historical validation results supplied by the project owner; they were not re-run as part of this portfolio update.'},
    {title:'Outcome',paragraphs:['Orbit CRM combines customer management and employee work assignment. Owners can add employees to the table without invitations, assign tasks and deadlines, see the assigned-period countdown and identify overdue work.','Measurable business impact—such as time saved, productivity improvement or conversion growth—has not yet been measured. The current outcome is a deployed, functional CRM and visual assignment workspace.']}
   ]
- }
+ },
+ 'school-ledger': {
+  "title": "School Ledger",
+  "category": "Education · Fee & accounts management",
+  "description": "A school fee and accounts management application that turns handwritten registers into organised digital records and simplifies daily financial work.",
+  "engagement": "School register digitisation and day-to-day financial operations",
+  "role": "Project development and register digitisation; detailed individual contribution breakdown not supplied.",
+  "stack": [
+    "React",
+    "TypeScript",
+    "CSS",
+    "Vite / Vinext",
+    "OpenAI Sites",
+    "Cloudflare Workers",
+    "D1",
+    "Service worker",
+    "Encrypted device storage"
+  ],
+  "features": [
+    "Class-wise student records and monthly fee allocation",
+    "Partial payments, tuition concessions and additional fee categories",
+    "Traceable receipts, reversals, reports and exports",
+    "Admin / Accountant roles, backups and encrypted offline access"
+  ],
+  "sections": [
+    {
+      "title": "The problem",
+      "paragraphs": [
+        "The school maintained student and payment information in handwritten Hindi registers. Reliable outstanding balances required understanding the meaning of each entry, rather than simply copying numbers."
+      ],
+      "bullets": [
+        "Parents paid multiple months’ fees together, and some payments were partial.",
+        "Some students received monthly tuition exemptions while remaining liable for other charges.",
+        "Admission, examination, development and ID card fees needed separate tracking.",
+        "Unclear handwriting required confirmation of names, amounts and dates."
+      ]
+    },
+    {
+      "title": "The solution",
+      "paragraphs": [
+        "School Ledger separates student records, fee obligations and actual receipts. A tentative register entry does not automatically become a confirmed payment."
+      ],
+      "table": {
+        "headers": [
+          "Feature",
+          "Purpose"
+        ],
+        "rows": [
+          [
+            "Class-wise student management",
+            "Organise students by class"
+          ],
+          [
+            "Monthly fee allocation",
+            "Allocate a combined payment across specific months"
+          ],
+          [
+            "Additional fee categories",
+            "Track admission, examination, development and ID charges"
+          ],
+          [
+            "Partial payments and concessions",
+            "Record actual collections and approved exceptions"
+          ],
+          [
+            "Receipts and payment history",
+            "Keep a traceable collection record"
+          ],
+          [
+            "Reports and exports",
+            "Produce CSV, Excel and printable reports"
+          ],
+          [
+            "Backup and recovery",
+            "Recover earlier records after mistakes"
+          ],
+          [
+            "Encrypted offline access",
+            "Support offline work on enabled devices"
+          ],
+          [
+            "Admin and Accountant roles",
+            "Control access to management and daily operations"
+          ]
+        ]
+      }
+    },
+    {
+      "title": "Digitising the registers",
+      "paragraphs": [
+        "Student names were transliterated from Hindi into English. Uncertain readings were confirmed with the school owner before being treated as verified financial records.",
+        "In one anonymised example, April–July tuition fees were received together in July. The application preserves the actual payment date while allocating the amount to the relevant months.",
+        "In another anonymised example, a September receipt included ₹400 tuition and ₹200 examination fees. Following the owner’s instruction, the examination obligation was set to ₹200, avoiding an incorrect additional ₹150 balance.",
+        "Financial corrections retain the original transaction through reversals and replacement receipts."
+      ],
+      "note": "Student examples are anonymised in this public case study. No individual student records or register images are published."
+    },
+    {
+      "title": "Interface design",
+      "paragraphs": [
+        "The initial interface displayed too much information at once. Following user feedback, it was simplified using Apple-inspired design principles and a supplied dashboard reference."
+      ],
+      "bullets": [
+        "A light sidebar with blue navigation accents.",
+        "Clear typography and generous spacing.",
+        "Three primary dashboard summaries and a prominent Collect fee action.",
+        "Expandable advanced settings and optional filters.",
+        "Responsive layouts and dark appearance support."
+      ]
+    },
+    {
+      "title": "Technical implementation",
+      "table": {
+        "headers": [
+          "Layer",
+          "Technology"
+        ],
+        "rows": [
+          [
+            "Frontend",
+            "React, TypeScript and CSS"
+          ],
+          [
+            "Build and server framework",
+            "Vite / Vinext"
+          ],
+          [
+            "Current hosting",
+            "OpenAI Sites"
+          ],
+          [
+            "Current infrastructure",
+            "Sites-managed Cloudflare Workers and D1"
+          ],
+          [
+            "Authentication",
+            "ChatGPT sign-in with application-level roles"
+          ],
+          [
+            "Offline support",
+            "Service worker and encrypted device storage"
+          ]
+        ]
+      },
+      "after": [
+        "The application previously ran on Netlify. After its usage allowance was exhausted, the records were migrated to Sites."
+      ],
+      "note": "Deployment to the owner’s independent Cloudflare account remains incomplete."
+    },
+    {
+      "title": "Results and current status",
+      "bullets": [
+        "10 classes: Nursery, KG and Classes 1–8.",
+        "155 student records added.",
+        "106 student fee histories reviewed; 49 historical records still require verification.",
+        "57 of 57 functional tests passed in the previous recorded test run.",
+        "The latest theme update passed production build and TypeScript checks."
+      ],
+      "paragraphs": [
+        "The recorded cash balance was ₹141,400. Opening balances and earlier expenses were not supplied, so this figure represents recorded activity rather than verified physical cash on hand."
+      ],
+      "note": "These are historical implementation results supplied by the project owner. The School Ledger audit and financial records were not re-verified as part of adding this portfolio case study."
+    },
+    {
+      "title": "Key takeaway",
+      "paragraphs": [
+        "The central challenge was preserving the meaning behind each handwritten entry: what was charged, what was received, which month it covered and when payment occurred.",
+        "Careful verification, traceable corrections and a simpler interface created a practical foundation for the school’s digital financial records."
+      ]
+    }
+  ]
+}
 };

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {demoCatalog,projectFromHost,allocateGoals,completeSale,saveLead,csvText} from '../lib/demos.mjs';
 import {demoExperience,availableDemoTabs,demoTour,demoView} from '../lib/demo-experience.mjs';
-import {demoLaunchHref} from '../lib/demos.mjs';
+import {demoLaunchHref,demoHref} from '../lib/demos.mjs';
 test('eight unique demo hosts route only to known projects',()=>{assert.equal(demoCatalog.length,8);assert.equal(new Set(demoCatalog.map(d=>d.key)).size,8);assert.equal(projectFromHost('demo-orbit.realtanishqtiwari.in:3000'),'orbit-crm');assert.equal(projectFromHost('demo-orbit.realtanishqtiwari.in.attacker.test'),null);assert.equal(projectFromHost('realtanishqtiwari.in'),null);});
 test('goal allocations never reuse the same pool',()=>{const plan=allocateGoals([{target:20000},{target:20000}],25000);assert.deepEqual(plan.map(g=>g.allocated),[20000,5000]);assert.equal(allocateGoals([{target:10}],-1)[0].allocated,0);});
 test('billing combines repeated variants and never partially mutates stock on failure',()=>{const stock=[{id:'a',stock:3},{id:'b',stock:4}];assert.throws(()=>completeSale(stock,[{id:'a',quantity:2},{id:'a',quantity:2}]));assert.equal(stock[0].stock,3);assert.throws(()=>completeSale(stock,[{id:'b',quantity:0}]));assert.throws(()=>completeSale(stock,[]));assert.deepEqual(completeSale(stock,[{id:'a',quantity:1},{id:'a',quantity:1}]),[{id:'a',stock:1},{id:'b',stock:4}]);});
@@ -26,4 +26,9 @@ test('role switching and shared demo URLs cannot open unavailable sections',()=>
  const url=new URL(demoLaunchHref('orbit-crm','Manager'),'https://example.test');
  assert.equal(url.searchParams.get('as'),'Manager');assert.equal(url.searchParams.get('view'),'Overview');
  assert.ok(!demoLaunchHref('orbit-crm','invalid&as=Owner').includes('?'));
+});
+test('a portfolio project without a demo does not generate a broken demo link',()=>{
+ assert.equal(demoHref('school-ledger'),null);
+ assert.equal(demoLaunchHref('school-ledger','Admin'),null);
+ assert.ok(demoHref('sole-track'));
 });
