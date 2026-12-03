@@ -184,8 +184,10 @@ header a > span > span {
 .webgl-scene {
   position: absolute;
   inset: 0;
-  animation: scene-in 1.5s both;
+  opacity: 0;
+  transition: opacity .65s ease-out;
 }
+.scene-backdrop[data-scene-ready="true"] .webgl-scene {opacity:var(--scene-opacity,1);}
 .aurora {
   position: absolute;
   width: 60vw;
@@ -216,7 +218,7 @@ header a > span > span {
   transition: opacity .35s;
 }
 .scene-fallback img {display:block;width:100%;height:100%;object-fit:contain;}
-.scene-backdrop[data-scene-ready="true"] .scene-fallback {opacity:0;transition:opacity .6s .5s;}
+.scene-backdrop[data-scene-ready="true"] .scene-fallback {opacity:0;transition:opacity .65s ease-out;}
 .scene-fallback i {
   position: absolute;
   inset: 12%;
@@ -1257,9 +1259,6 @@ footer p {
   }
   .hero-social {
     gap: 15px;
-  }
-  .webgl-scene {
-    opacity: 0.35;
   }
   .aurora-one {
     width: 100vw;

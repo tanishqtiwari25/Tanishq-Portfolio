@@ -24,6 +24,8 @@ function Sculpture({ mobile, palette }: { mobile: boolean; palette: Palette }) {
     dust = useRef<Points>(null);
   const input = useRef({ x: 0, y: 0, scroll: 0 });
   const progress = useRef(0);
+  const animationTime = useRef(0);
+  const initialized = useRef(false);
   const { viewport } = useThree();
   const colorA = useMemo(() => new Color(palette.primary), [palette.primary]);
   const colorB = useMemo(
@@ -47,6 +49,7 @@ function Sculpture({ mobile, palette }: { mobile: boolean; palette: Palette }) {
         Math.max(1, document.documentElement.scrollHeight - innerHeight);
     };
     const pointer = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
       input.current.x = (e.clientX / innerWidth - 0.5) * 2;
       input.current.y = (e.clientY / innerHeight - 0.5) * 2;
     };
@@ -71,10 +74,19 @@ function Sculpture({ mobile, palette }: { mobile: boolean; palette: Palette }) {
       window.removeEventListener("deviceorientation", tilt);
     };
   }, []);
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (!group.current || !mesh.current) return;
-    const t = state.clock.elapsedTime;
-    const smooth = 1 - Math.exp(-delta * 3);
+    // Advance only while rendering; resuming a hidden tab must not jump phase.
+    const dt = Math.min(delta, 1 / 30);
+    animationTime.current += dt;
+    const t = animationTime.current;
+    const smooth = 1 - Math.exp(-dt * 3.5);
+    if (!initialized.current) {
+      progress.current = input.current.scroll;
+      group.current.position.set(viewport.width * (mobile ? 0.12 : 0.25), mobile ? -0.4 : 0.15, 0);
+      group.current.scale.setScalar(mobile ? 0.45 : 0.68);
+      initialized.current = true;
+    }
     progress.current = MathUtils.lerp(
       progress.current,
       input.current.scroll,
@@ -107,7 +119,7 @@ function Sculpture({ mobile, palette }: { mobile: boolean; palette: Palette }) {
       0.2 + Math.cos(t * 0.18) * 0.08,
     );
     const scale = (mobile ? 0.45 : 0.68) * (1 - p * 0.25);
-    group.current.scale.setScalar(scale);
+    group.current.scale.setScalar(MathUtils.lerp(group.current.scale.x, scale, smooth));
     // Small nonuniform deformation keeps the sculpture alive without rebuilding geometry.
     mesh.current.scale.set(
       1 + Math.sin(t * 0.22) * 0.035,
@@ -127,14 +139,14 @@ function Sculpture({ mobile, palette }: { mobile: boolean; palette: Palette }) {
       <group ref={group}>
         <mesh ref={mesh}>
           <torusKnotGeometry
-            args={[1.15, 0.34, mobile ? 96 : 160, mobile ? 12 : 24, 2, 3]}
+            args={[1.15, 0.34, mobile ? 96 : 160, mobile ? 16 : 24, 2, 3]}
           />
           <meshPhysicalMaterial
             ref={material}
             color={palette.primary}
             metalness={0.6}
-            roughness={0.22}
-            clearcoat={1}
+            roughness={mobile ? 0.28 : 0.22}
+            clearcoat={mobile ? 0.5 : 1}
             clearcoatRoughness={0.12}
             transmission={mobile ? 0 : 0.18}
             thickness={1.3}
@@ -185,6 +197,7 @@ function SceneReady({onReady}: {onReady?: () => void}) {
   return null;
 }
 export default function Hero3D({onReady}: {onReady?: () => void}) {
+  const scene = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true),
     [mobile, setMobile] = useState(false),
     [palette, setPalette] = useState<Palette>({
@@ -203,12 +216,12 @@ export default function Hero3D({onReady}: {onReady?: () => void}) {
     });
     if (hero) intersection.observe(hero);
     const dim = () => {
-      const el = document.querySelector<HTMLElement>(".webgl-scene");
+      const el = scene.current;
       if (el)
-        el.style.opacity = String(
+        el.style.setProperty('--scene-opacity', String(
           (innerWidth < 768 ? 0.45 : 1) *
             (1 - Math.min(scrollY / innerHeight, 1) * 0.8),
-        );
+        ));
     };
     window.addEventListener("scroll", dim, { passive: true });
     dim();
@@ -244,12 +257,12 @@ export default function Hero3D({onReady}: {onReady?: () => void}) {
     };
   }, []);
   return (
-    <div className="webgl-scene">
+    <div className="webgl-scene" ref={scene}>
       <Canvas
         camera={{ position: [0, 0, 7], fov: 38 }}
         dpr={mobile ? 0.85 : 1}
         frameloop={visible ? "always" : "never"}
-        gl={{ antialias: !mobile, alpha: true, powerPreference: "low-power" }}
+        gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
       >
         <Suspense fallback={null}>
         <SceneReady onReady={onReady}/>
