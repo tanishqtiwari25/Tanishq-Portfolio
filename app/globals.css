@@ -212,9 +212,11 @@ header a > span > span {
   height: 430px;
   left: calc(75% - 215px);
   top: calc(40% - 215px);
-  opacity: 0.3;
-  transform: rotate(-25deg);
+  opacity: 0.55;
+  transition: opacity .35s;
 }
+.scene-fallback img {display:block;width:100%;height:100%;object-fit:contain;}
+.scene-backdrop[data-scene-ready="true"] .scene-fallback {opacity:0;transition:opacity .6s .5s;}
 .scene-fallback i {
   position: absolute;
   inset: 12%;
@@ -1264,10 +1266,11 @@ footer p {
     height: 100vw;
   }
   .scene-fallback {
-    width: 280px;
-    height: 280px;
-    left: calc(70% - 140px);
-    top: 25%;
+    width: min(340px, 88vw);
+    height: min(340px, 88vw);
+    left: 50%;
+    transform: translateX(-35%);
+    top: 27%;
   }
   section:not(#home) {
     padding: 80px 0;

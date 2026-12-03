@@ -1,7 +1,7 @@
 "use client";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer } from "@react-three/drei";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
   Color,
   Group,
@@ -174,7 +174,17 @@ function Sculpture({ mobile, palette }: { mobile: boolean; palette: Palette }) {
     </>
   );
 }
-export default function Hero3D() {
+function SceneReady({onReady}: {onReady?: () => void}) {
+  const reported = useRef(false);
+  useFrame(() => {
+    if (!reported.current) {
+      reported.current = true;
+      if (onReady) queueMicrotask(onReady);
+    }
+  });
+  return null;
+}
+export default function Hero3D({onReady}: {onReady?: () => void}) {
   const [visible, setVisible] = useState(true),
     [mobile, setMobile] = useState(false),
     [palette, setPalette] = useState<Palette>({
@@ -184,7 +194,14 @@ export default function Hero3D() {
       light: false,
     });
   useEffect(() => {
-    const visibility = () => setVisible(!document.hidden);
+    let inView = true;
+    const visibility = () => setVisible(!document.hidden && inView);
+    const hero = document.querySelector('#home');
+    const intersection = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      visibility();
+    });
+    if (hero) intersection.observe(hero);
     const dim = () => {
       const el = document.querySelector<HTMLElement>(".webgl-scene");
       if (el)
@@ -196,7 +213,7 @@ export default function Hero3D() {
     window.addEventListener("scroll", dim, { passive: true });
     dim();
     const resize = () =>
-      setMobile(innerWidth < 768 || navigator.hardwareConcurrency <= 4);
+      {setMobile(innerWidth < 768 || navigator.hardwareConcurrency <= 4);dim();};
     const readTheme = () => {
       const s = getComputedStyle(document.documentElement);
       const color = (name: string) =>
@@ -220,6 +237,7 @@ export default function Hero3D() {
     window.addEventListener("resize", resize);
     return () => {
       observer.disconnect();
+      intersection.disconnect();
       window.removeEventListener("scroll", dim);
       document.removeEventListener("visibilitychange", visibility);
       window.removeEventListener("resize", resize);
@@ -233,6 +251,8 @@ export default function Hero3D() {
         frameloop={visible ? "always" : "never"}
         gl={{ antialias: !mobile, alpha: true, powerPreference: "low-power" }}
       >
+        <Suspense fallback={null}>
+        <SceneReady onReady={onReady}/>
         <ambientLight intensity={0.6} />
         <directionalLight
           position={[2, 4, 5]}
@@ -262,6 +282,7 @@ export default function Hero3D() {
             intensity={4}
           />
         </Environment>
+        </Suspense>
       </Canvas>
     </div>
   );

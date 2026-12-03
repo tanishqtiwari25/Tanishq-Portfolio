@@ -1,27 +1,31 @@
 "use client";
 import dynamic from "next/dynamic";
-import { Component, useEffect, useState } from "react";
+import { Component, useCallback, useEffect, useState } from "react";
 const Hero3D = dynamic(() => import("./Hero3D"), { ssr: false });
 class SceneBoundary extends Component {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
   }
+  componentDidCatch() { this.props.onFailure?.(); }
   render() {
     return this.state.failed ? null : this.props.children;
   }
 }
 export default function ThreeBackground() {
   const [enabled, setEnabled] = useState(false);
+  const [ready, setReady] = useState(false);
+  const onReady = useCallback(() => setReady(true), []);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     let timer;
     const update = () => {
       clearTimeout(timer);
       setEnabled(false);
+      setReady(false);
       const constrained =
-        innerWidth < 768 ||
-        navigator.hardwareConcurrency <= 4 ||
+        navigator.hardwareConcurrency <= 2 ||
+        (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
         navigator.connection?.saveData;
       if (!media.matches && !constrained)
         timer = setTimeout(() => setEnabled(true), 1100);
@@ -34,17 +38,15 @@ export default function ThreeBackground() {
     };
   }, []);
   return (
-    <div className="scene-backdrop" aria-hidden="true">
+    <div className="scene-backdrop" data-scene-ready={ready} aria-hidden="true">
       <div className="aurora aurora-one" />
       <div className="aurora aurora-two" />
       <div className="scene-fallback">
-        <i />
-        <i />
-        <i />
+        <img src="/images/hero/sculpture.svg" alt="" width="520" height="520" decoding="async" />
       </div>
       {enabled && (
-        <SceneBoundary>
-          <Hero3D />
+        <SceneBoundary onFailure={() => setReady(false)}>
+          <Hero3D onReady={onReady} />
         </SceneBoundary>
       )}
     </div>
