@@ -23,7 +23,12 @@ export default function EducationCertifications() {
       badge: "Verified",
     },
     {
-      title: "Generative AI & Digital Marketing",
+      title: "Generative AI",
+      issuer: "Coding Ninjas",
+      badge: "Verified",
+    },
+    {
+      title: "Digital Marketing",
       issuer: "IBM",
       badge: "Verified",
     },
