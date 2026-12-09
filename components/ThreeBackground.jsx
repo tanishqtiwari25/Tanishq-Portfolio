@@ -15,7 +15,9 @@ class SceneBoundary extends Component {
 export default function ThreeBackground() {
   const [enabled, setEnabled] = useState(false);
   const [ready, setReady] = useState(false);
+  const [staticFallback, setStaticFallback] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
+  const onFailure = useCallback(() => {setReady(false);setStaticFallback(true);}, []);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     let timer;
@@ -27,6 +29,7 @@ export default function ThreeBackground() {
         navigator.hardwareConcurrency <= 2 ||
         (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
         navigator.connection?.saveData;
+      setStaticFallback(Boolean(media.matches || constrained));
       if (!media.matches && !constrained)
         timer = setTimeout(() => setEnabled(true), 1100);
     };
@@ -41,11 +44,11 @@ export default function ThreeBackground() {
     <div className="scene-backdrop" data-scene-ready={ready} aria-hidden="true">
       <div className="aurora aurora-one" />
       <div className="aurora aurora-two" />
-      <div className="scene-fallback">
-        <img src="/images/hero/sculpture.svg" alt="" width="520" height="520" decoding="async" />
-      </div>
+      {staticFallback && <div className="scene-fallback">
+        <img src="/images/hero/sculpture.webp" alt="" width="520" height="520" decoding="async" />
+      </div>}
       {enabled && (
-        <SceneBoundary onFailure={() => setReady(false)}>
+        <SceneBoundary onFailure={onFailure}>
           <Hero3D onReady={onReady} />
         </SceneBoundary>
       )}
