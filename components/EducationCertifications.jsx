@@ -97,15 +97,15 @@ export default function EducationCertifications() {
               {certifications.map((cert, idx) => (
                 <div
                   key={idx}
-                  className="p-5 rounded-2xl bg-surface border border-surfaceBorder flex items-center justify-between hover:border-accentPrimary/40 transition-colors shadow-md"
+                  className="p-5 rounded-2xl bg-surface border border-surfaceBorder grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 hover:border-accentPrimary/40 transition-colors shadow-md"
                 >
-                  <div className="space-y-1">
+                  <div className="min-w-0 space-y-1">
                     <h3 className="text-sm font-bold text-textMain">
                       {cert.title}
                     </h3>
                     <p className="text-xs text-textMuted">{cert.issuer}</p>
                   </div>
-                  <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-accentPrimary/10 border border-accentPrimary/20 text-textMuted">
+                  <span className="shrink-0 whitespace-nowrap text-[10px] font-mono px-2.5 py-1 rounded-full bg-accentPrimary/10 border border-accentPrimary/20 text-textMuted">
                     {cert.badge}
                   </span>
                 </div>
