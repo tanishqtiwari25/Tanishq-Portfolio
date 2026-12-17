@@ -1436,3 +1436,12 @@ footer p {
   .primary-button:hover svg, .secondary-button:hover svg,
   .project-actions a:hover svg, .project-actions button:hover svg {transform: translate(2px,-2px);}
 }
+
+/* Soft smoke wisps use only transform animation to keep repaint cost low. */
+.smoke-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:paint;opacity:.65}
+.smoke-atmosphere i{position:absolute;display:block;width:85vw;height:65vh;left:20%;top:8%;border-radius:48% 52% 65% 35%;background:radial-gradient(ellipse at 40% 50%,rgb(var(--color-primary)/.17),rgb(var(--color-primary)/.06) 35%,transparent 68%);transform:rotate(-22deg);animation:portfolio-smoke-drift 26s ease-in-out infinite alternate}
+.smoke-atmosphere i:nth-child(2){left:-35%;top:32%;width:100vw;height:70vh;opacity:.65;animation-duration:34s;animation-delay:-12s;transform:rotate(16deg);background:radial-gradient(ellipse,rgb(var(--color-secondary)/.14),transparent 66%)}
+.smoke-atmosphere i:nth-child(3){left:30%;top:60%;height:40vh;opacity:.55;animation-duration:30s;animation-delay:-20s}
+@keyframes portfolio-smoke-drift{0%{transform:translate3d(-5%,-3%,0) rotate(-18deg) scale(.95)}50%{transform:translate3d(5%,4%,0) rotate(-5deg) scale(1.08)}100%{transform:translate3d(-2%,8%,0) rotate(12deg) scale(1.02)}}
+@media(max-width:767px){.smoke-atmosphere{opacity:.48}.smoke-atmosphere i{width:140vw;height:55vh;left:-15%;animation-duration:34s}.smoke-atmosphere i:nth-child(2){width:140vw;left:-65%}.smoke-atmosphere i:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){.smoke-atmosphere i{animation:none}}

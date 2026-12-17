@@ -42,6 +42,7 @@ export default function ThreeBackground() {
   }, []);
   return (
     <div className="scene-backdrop" data-scene-ready={ready} aria-hidden="true">
+      <div className="smoke-atmosphere"><i /><i /><i /></div>
       <div className="aurora aurora-one" />
       <div className="aurora aurora-two" />
       {staticFallback && <div className="scene-fallback">
