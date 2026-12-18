@@ -20,11 +20,7 @@ export default function ThreeBackground() {
   const onFailure = useCallback(() => {setReady(false);setStaticFallback(true);}, []);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
-    let timer;
-    const schedule = () => { timer = setTimeout(() => setEnabled(true), 2000); };
     const update = () => {
-      clearTimeout(timer);
-      window.removeEventListener("load", schedule);
       setEnabled(false);
       setReady(false);
       const constrained =
@@ -33,15 +29,13 @@ export default function ThreeBackground() {
         navigator.connection?.saveData;
       setStaticFallback(Boolean(media.matches || constrained));
       if (!media.matches && !constrained) {
-        if (document.readyState === "complete") schedule();
-        else window.addEventListener("load", schedule, { once: true });
+        // Begin loading the scene immediately after hydration.
+        setEnabled(true);
       }
     };
     update();
     media.addEventListener("change", update);
     return () => {
-      clearTimeout(timer);
-      window.removeEventListener("load", schedule);
       media.removeEventListener("change", update);
     };
   }, []);

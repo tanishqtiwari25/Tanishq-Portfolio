@@ -6,7 +6,7 @@ import {
   Color,
   TorusKnotGeometry,
   CanvasTexture,
-  BufferAttribute,
+  ShaderMaterial,
   Group,
   Mesh,
   MeshPhysicalMaterial,
@@ -20,7 +20,7 @@ type Palette = {
   gold: string;
   light: boolean;
 };
-function Sculpture({ mobile, palette }: { mobile: boolean; palette: Palette }) {
+function Sculpture({ mobile, palette, reducedMotion }: { mobile: boolean; palette: Palette; reducedMotion: boolean }) {
   const group = useRef<Group>(null),
     mesh = useRef<Mesh>(null),
     material = useRef<MeshPhysicalMaterial>(null),
@@ -39,26 +39,43 @@ function Sculpture({ mobile, palette }: { mobile: boolean; palette: Palette }) {
   }, []);
   useEffect(() => () => particleSprite.dispose(), [particleSprite]);
   const formation = useRef<Points>(null);
-  const formationMaterial = useRef<import("three").PointsMaterial>(null);
+  const formationMaterial = useRef<ShaderMaterial>(null);
   const formationData = useMemo(() => {
     const geometry = new TorusKnotGeometry(1.15, .34, mobile ? 220 : 400, mobile ? 100 : 164, 2, 3);
     const source = geometry.attributes.position;
-    const count = mobile ? 22000 : 65000;
+    const count = mobile ? 12000 : 32000;
     const target = new Float32Array(count * 3);
     const start = new Float32Array(count * 3);
+    const delays = new Float32Array(count);
     for (let i = 0; i < count; i++) {
       const index = Math.floor(i * source.count / count);
       target.set([source.getX(index), source.getY(index), source.getZ(index)], i * 3);
-      start.set([-34 - (Math.sin(i * 12.93) + 1) * 18, Math.sin(i * 4.71) * 7, -18 - (Math.cos(i * 8.13) + 1) * 12], i * 3);
+      // A coherent ribbon of particles, with stable variation between strands.
+      const seed = (Math.sin(i * 127.1 + 311.7) * 43758.5453) % 1;
+      const variation = seed - Math.floor(seed);
+      const angle = variation * Math.PI * 2;
+      start.set([-5.5 - variation * 4, Math.sin(angle) * 3.2, -3 + Math.cos(angle) * 2], i * 3);
+      delays[i] = .03 + ((source.getX(index) + 1.8) / 3.6) * .25 + variation * .18;
     }
     geometry.dispose();
-    return { target, start, positions: start.slice() };
+    return { target, start, delays };
   }, [mobile]);
   const input = useRef({ x: 0, y: 0, scroll: 0 });
   const progress = useRef(0);
   const animationTime = useRef(0);
   const initialized = useRef(false);
-  const { viewport } = useThree();
+  const { viewport, size, gl } = useThree();
+  const formationUniforms = useMemo(() => ({
+    uTime: { value: 0 },
+    uOpacity: { value: 0 },
+    uColor: { value: new Color() },
+    uSprite: { value: particleSprite },
+    uPointScale: { value: 1 },
+  }), [particleSprite]);
+  useEffect(() => {
+    formationUniforms.uColor.value.set(palette.secondary);
+    formationUniforms.uPointScale.value = (mobile ? .038 : .032) * size.height * gl.getPixelRatio() * .5;
+  }, [palette.secondary, mobile, size.height, gl, formationUniforms]);
   const colorA = useMemo(() => new Color(palette.primary), [palette.primary]);
   const colorB = useMemo(
     () => new Color(palette.secondary),
@@ -111,9 +128,9 @@ function Sculpture({ mobile, palette }: { mobile: boolean; palette: Palette }) {
     // Advance only while rendering; resuming a hidden tab must not jump phase.
     const dt = Math.min(delta, 1 / 30);
     animationTime.current += dt;
-    const t = animationTime.current;
+    const t = reducedMotion ? 20 : animationTime.current;
     const smooth = 1 - Math.exp(-dt * 3.5);
-    const assembled = MathUtils.smootherstep(t, 5.1, 6.3);
+    const assembled = MathUtils.smootherstep(t, 3.5, 4.5);
     if (material.current) {
       material.current.transparent = true;
       material.current.opacity = assembled;
@@ -121,23 +138,12 @@ function Sculpture({ mobile, palette }: { mobile: boolean; palette: Palette }) {
       mesh.current.visible = assembled > 0;
     }
     if (formation.current) {
-      formation.current.visible = t < 6.7;
-
-
-      if (t < 6.7) {
-        const attribute = formation.current.geometry.attributes.position as BufferAttribute;
-        for (let i = 0; i < formationData.target.length / 3; i++) {
-          const delay = (formationData.target[i * 3] + 1.6) * .13;
-          const phase = MathUtils.smootherstep(t - delay, .1, 3.8);
-          const swirl = Math.sin(phase * Math.PI) * (1 - phase);
-          for (let axis = 0; axis < 3; axis++) {
-            const j = i * 3 + axis;
-            attribute.array[j] = MathUtils.lerp(formationData.start[j], formationData.target[j], phase)
-              + (axis === 0 ? 0 : Math.sin(t * 1.3 + formationData.target[i * 3] * .65 + axis * 1.7) * swirl * 1.15);
-          }
-        }
-        attribute.needsUpdate = true;
-        if (formationMaterial.current) formationMaterial.current.opacity = MathUtils.smootherstep(t, 0, .25) * (1 - MathUtils.smootherstep(t, 5.4, 6.7));
+      formation.current.visible = !reducedMotion && t < 4.6;
+      if (formationMaterial.current && formation.current.visible) {
+        // Static buffers stay on the GPU; only two scalar uniforms change per frame.
+        formationUniforms.uTime.value = t;
+        formationUniforms.uOpacity.value = MathUtils.smootherstep(t, 0, .16)
+          * (1 - MathUtils.smootherstep(t, 3.7, 4.6));
       }
     }
     if (!initialized.current) {
@@ -164,12 +170,12 @@ function Sculpture({ mobile, palette }: { mobile: boolean; palette: Palette }) {
     );
     group.current.rotation.y = MathUtils.lerp(
       group.current.rotation.y,
-      input.current.x * 0.2 + p * 1.5,
+      (reducedMotion ? 0 : input.current.x * 0.2) + p * 1.5,
       smooth,
     );
     group.current.rotation.x = MathUtils.lerp(
       group.current.rotation.x,
-      input.current.y * 0.1,
+      reducedMotion ? 0 : input.current.y * 0.1,
       smooth,
     );
     mesh.current.rotation.set(
@@ -202,9 +208,46 @@ function Sculpture({ mobile, palette }: { mobile: boolean; palette: Palette }) {
       <group ref={group}>
         <points ref={formation} frustumCulled={false}>
           <bufferGeometry>
-            <bufferAttribute attach="attributes-position" array={formationData.positions} count={formationData.positions.length / 3} itemSize={3} />
+            <bufferAttribute attach="attributes-position" array={formationData.target} count={formationData.target.length / 3} itemSize={3} />
+            <bufferAttribute attach="attributes-aStart" array={formationData.start} count={formationData.start.length / 3} itemSize={3} />
+            <bufferAttribute attach="attributes-aDelay" array={formationData.delays} count={formationData.delays.length} itemSize={1} />
           </bufferGeometry>
-          <pointsMaterial ref={formationMaterial} map={particleSprite} color={palette.secondary} size={mobile ? .038 : .032} transparent opacity={1} depthWrite={false} sizeAttenuation />
+          <shaderMaterial
+            ref={formationMaterial}
+            uniforms={formationUniforms}
+            transparent
+            depthWrite={false}
+            vertexShader={`
+              attribute vec3 aStart;
+              attribute float aDelay;
+              uniform float uTime;
+              uniform float uPointScale;
+              void main() {
+                float phase = clamp((uTime - aDelay) / 2.8, 0.0, 1.0);
+                // Quintic easing gives zero velocity and acceleration at both ends.
+                float p = phase * phase * phase * (phase * (phase * 6.0 - 15.0) + 10.0);
+                float q = 1.0 - p;
+                vec3 c1 = aStart + vec3(3.0, 2.0, 1.2);
+                vec3 c2 = position + vec3(-2.8, 1.1, .6);
+                vec3 flight = q*q*q*aStart + 3.0*q*q*p*c1 + 3.0*q*p*p*c2 + p*p*p*position;
+                vec4 viewPosition = modelViewMatrix * vec4(flight, 1.0);
+                gl_Position = projectionMatrix * viewPosition;
+                gl_PointSize = clamp(uPointScale / max(.1, -viewPosition.z), 1.0, 12.0);
+              }
+            `}
+            fragmentShader={`
+              uniform sampler2D uSprite;
+              uniform vec3 uColor;
+              uniform float uOpacity;
+              void main() {
+                float alpha = texture2D(uSprite, gl_PointCoord).a * uOpacity;
+                if (alpha < .01) discard;
+                gl_FragColor = vec4(uColor, alpha);
+                #include <tonemapping_fragment>
+                #include <colorspace_fragment>
+              }
+            `}
+          />
         </points>
         <mesh ref={mesh}>
           <torusKnotGeometry
@@ -267,6 +310,7 @@ function SceneReady({onReady}: {onReady?: () => void}) {
 }
 export default function Hero3D({onReady}: {onReady?: () => void}) {
   const scene = useRef<HTMLDivElement>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const [visible, setVisible] = useState(true),
     [mobile, setMobile] = useState(false),
     [palette, setPalette] = useState<Palette>({
@@ -276,6 +320,10 @@ export default function Hero3D({onReady}: {onReady?: () => void}) {
       light: false,
     });
   useEffect(() => {
+    const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+    const updateMotion = () => setReducedMotion(motionPreference.matches);
+    updateMotion();
+    motionPreference.addEventListener("change", updateMotion);
     let inView = true;
     const visibility = () => setVisible(!document.hidden && inView);
     const hero = document.querySelector('#home');
@@ -318,6 +366,7 @@ export default function Hero3D({onReady}: {onReady?: () => void}) {
     document.addEventListener("visibilitychange", visibility);
     window.addEventListener("resize", resize);
     return () => {
+      motionPreference.removeEventListener("change", updateMotion);
       observer.disconnect();
       intersection.disconnect();
       window.removeEventListener("scroll", dim);
@@ -346,7 +395,7 @@ export default function Hero3D({onReady}: {onReady?: () => void}) {
           intensity={2}
           color={palette.primary}
         />
-        <Sculpture mobile={mobile} palette={palette} />
+        <Sculpture mobile={mobile} palette={palette} reducedMotion={reducedMotion} />
         <Environment resolution={128}>
           <Lightformer position={[0, 4, 3]} scale={[5, 2, 1]} intensity={4} />
           <Lightformer
