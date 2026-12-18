@@ -21,8 +21,10 @@ export default function ThreeBackground() {
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     let timer;
+    const schedule = () => { timer = setTimeout(() => setEnabled(true), 2000); };
     const update = () => {
       clearTimeout(timer);
+      window.removeEventListener("load", schedule);
       setEnabled(false);
       setReady(false);
       const constrained =
@@ -30,13 +32,16 @@ export default function ThreeBackground() {
         (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
         navigator.connection?.saveData;
       setStaticFallback(Boolean(media.matches || constrained));
-      if (!media.matches && !constrained)
-        timer = setTimeout(() => setEnabled(true), 1100);
+      if (!media.matches && !constrained) {
+        if (document.readyState === "complete") schedule();
+        else window.addEventListener("load", schedule, { once: true });
+      }
     };
     update();
     media.addEventListener("change", update);
     return () => {
       clearTimeout(timer);
+      window.removeEventListener("load", schedule);
       media.removeEventListener("change", update);
     };
   }, []);
