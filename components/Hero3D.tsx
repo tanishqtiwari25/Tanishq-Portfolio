@@ -130,7 +130,9 @@ function Sculpture({ mobile, palette, reducedMotion }: { mobile: boolean; palett
     animationTime.current += dt;
     const t = reducedMotion ? 20 : animationTime.current;
     const smooth = 1 - Math.exp(-dt * 3.5);
-    const assembled = MathUtils.smootherstep(t, 3.5, 4.5);
+    // Run the entrance at 2x speed, keeping ambient motion unchanged.
+    const formationTime = t * 2;
+    const assembled = MathUtils.smootherstep(formationTime, 3.5, 4.5);
     if (material.current) {
       material.current.transparent = true;
       material.current.opacity = assembled;
@@ -138,12 +140,12 @@ function Sculpture({ mobile, palette, reducedMotion }: { mobile: boolean; palett
       mesh.current.visible = assembled > 0;
     }
     if (formation.current) {
-      formation.current.visible = !reducedMotion && t < 4.6;
+      formation.current.visible = !reducedMotion && formationTime < 4.6;
       if (formationMaterial.current && formation.current.visible) {
         // Static buffers stay on the GPU; only two scalar uniforms change per frame.
-        formationUniforms.uTime.value = t;
-        formationUniforms.uOpacity.value = MathUtils.smootherstep(t, 0, .16)
-          * (1 - MathUtils.smootherstep(t, 3.7, 4.6));
+        formationUniforms.uTime.value = formationTime;
+        formationUniforms.uOpacity.value = MathUtils.smootherstep(formationTime, 0, .16)
+          * (1 - MathUtils.smootherstep(formationTime, 3.7, 4.6));
       }
     }
     if (!initialized.current) {
