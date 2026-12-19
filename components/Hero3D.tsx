@@ -130,8 +130,8 @@ function Sculpture({ mobile, palette, reducedMotion }: { mobile: boolean; palett
     animationTime.current += dt;
     const t = reducedMotion ? 20 : animationTime.current;
     const smooth = 1 - Math.exp(-dt * 3.5);
-    // Run the entrance at 2x speed, keeping ambient motion unchanged.
-    const formationTime = t * 2;
+    // Run the entrance at 3x speed, keeping ambient motion unchanged.
+    const formationTime = t * 3;
     const assembled = MathUtils.smootherstep(formationTime, 3.5, 4.5);
     if (material.current) {
       material.current.transparent = true;
