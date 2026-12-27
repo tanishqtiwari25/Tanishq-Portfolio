@@ -316,9 +316,9 @@ export default function Hero3D({onReady}: {onReady?: () => void}) {
   const [visible, setVisible] = useState(true),
     [mobile, setMobile] = useState(false),
     [palette, setPalette] = useState<Palette>({
-      primary: "#7c5cff",
-      secondary: "#22d3ee",
-      gold: "#d4b483",
+      primary: "#FF6B6B",
+      secondary: "#D6598F",
+      gold: "#FF6B6B",
       light: false,
     });
   useEffect(() => {

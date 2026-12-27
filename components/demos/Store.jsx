@@ -2,7 +2,7 @@
 import {useState} from 'react';
 import {ShoppingBag,Headphones,Watch,Backpack,Sun,Armchair,Coffee} from 'lucide-react';
 import {Stats,Panel,Field,Empty,money} from './ui';
-const products=[{id:1,name:'Studio headphones',category:'Tech',price:3490,icon:Headphones,color:'#dce9e0'},{id:2,name:'Everyday backpack',category:'Everyday',price:1890,icon:Backpack,color:'#eaded1'},{id:3,name:'Field watch',category:'Accessories',price:4290,icon:Watch,color:'#dce3ef'},{id:4,name:'Weekend shades',category:'Accessories',price:1290,icon:Sun,color:'#eee0dd'},{id:5,name:'Reading chair',category:'Home',price:8990,icon:Armchair,color:'#e6e1d3'},{id:6,name:'Morning cup',category:'Home',price:690,icon:Coffee,color:'#dbe8e9'}];
+const products=[{id:1,name:'Studio headphones',category:'Tech',price:3490,icon:Headphones,color:'#FF6B6B'},{id:2,name:'Everyday backpack',category:'Everyday',price:1890,icon:Backpack,color:'#FF6B6B'},{id:3,name:'Field watch',category:'Accessories',price:4290,icon:Watch,color:'#FF6B6B'},{id:4,name:'Weekend shades',category:'Accessories',price:1290,icon:Sun,color:'#FF6B6B'},{id:5,name:'Reading chair',category:'Home',price:8990,icon:Armchair,color:'#FF6B6B'},{id:6,name:'Morning cup',category:'Home',price:690,icon:Coffee,color:'#FF6B6B'}];
 export default function Store({tab,setTab,notify}){
  const [search,setSearch]=useState(''),[category,setCategory]=useState('All'),[sort,setSort]=useState('Featured'),[cart,setCart]=useState([{...products[0],quantity:1}]),[orders,setOrders]=useState([{id:'PICKK-1',total:3780,items:[{...products[1],quantity:2}],delivery:'standard'}]),[delivery,setDelivery]=useState('standard');
  const count=cart.reduce((s,p)=>s+p.quantity,0),subtotal=cart.reduce((s,p)=>s+p.price*p.quantity,0),shipping=delivery==='express'?199:0;
