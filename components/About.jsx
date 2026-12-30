@@ -33,7 +33,7 @@ export default function About() {
             <p>
               I am a{" "}
               <strong className="text-textMain font-semibold">
-                Frontend Developer
+                Software Engineer
               </strong>{" "}
               based in Kanpur, India. My journey in web engineering stems from a
               strong foundation in modern web technologies, backed by an

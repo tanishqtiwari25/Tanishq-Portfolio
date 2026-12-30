@@ -13,7 +13,7 @@ export default function Footer() {
             </div>
             <span className="font-bold text-textMain">Tanishq Tiwari</span>
             <span className="text-surfaceBorder">|</span>
-            <span>Frontend Developer</span>
+            <span>Software Engineer</span>
           </div>
 
           <p className="text-center md:text-left">
