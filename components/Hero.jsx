@@ -7,11 +7,11 @@ export default function Hero() {
           <span className="eyebrow">
             <span className="status-dot" /> AVAILABLE FOR OPPORTUNITIES
           </span>
-          <span className="hero-edition">INDEPENDENT DEVELOPER / INDIA</span>
+          <span className="hero-edition">SOFTWARE ENGINEER / INDIA</span>
         </div>
         <div className="hero-copy">
           <p className="hero-intro hero-enter" style={{ "--delay": "100ms" }}>
-            Tanishq Tiwari <span>— React & Next.js Developer · Kanpur</span>
+            Tanishq Tiwari <span>— Software Engineer · Kanpur</span>
           </p>
           <h1>
             <span className="headline-mask">

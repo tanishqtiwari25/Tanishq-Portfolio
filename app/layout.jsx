@@ -18,7 +18,7 @@ export const metadata = {
   alternates: { canonical: "https://realtanishqtiwari.in" },
   keywords: [
     "Frontend Developer",
-    "React Developer",
+    "Software Engineer",
     "JavaScript Developer",
     "Next.js Developer",
     "Frontend Engineer",
@@ -36,7 +36,7 @@ export const metadata = {
     description:
       SITE_DESCRIPTION,
     siteName: "Tanishq Tiwari Portfolio",
-    images: [{url:SOCIAL_IMAGE,width:1200,height:630,alt:"Tanishq Tiwari — React and Next.js developer in Kanpur"}],
+    images: [{url:SOCIAL_IMAGE,width:1200,height:630,alt:"Tanishq Tiwari — Software Engineer in Kanpur"}],
   },
   twitter: {
     card: "summary_large_image",

@@ -70,7 +70,7 @@ export default function Contact() {
             Let’s build something extraordinary.
           </h2>
           <p className="text-textMuted text-sm sm:text-base">
-            Open for Frontend Developer roles, React projects, and freelance
+            Open for Software Engineer roles, React projects, and freelance
             inquiries.
           </p>
           <div className="w-12 h-1 bg-accentPrimary mx-auto rounded-full" />
